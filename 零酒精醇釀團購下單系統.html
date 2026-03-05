@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>快速下單 - 零酒精醇釀</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .order-form { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { color: #800020; text-align: center; }
+        label { display: block; margin: 15px 0 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        .submit-btn { background: #800020; color: white; border: none; width: 100%; padding: 15px; margin-top: 20px; border-radius: 6px; cursor: pointer; font-size: 1.1em; }
+        .submit-btn:hover { background: #600018; }
+        #msg { text-align: center; margin-top: 15px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="order-form">
+    <h2>🍷 訂單快速提交</h2>
+    <form id="orderForm">
+        <label>姓名</label>
+        <input type="text" name="name" required placeholder="請輸入聯絡人姓名">
+
+        <label>手機號碼</label>
+        <input type="tel" name="phone" required placeholder="請輸入手機號碼">
+
+        <label>選購品項</label>
+        <select name="product">
+            <option value="就是零酒精-白蘇維濃">就是零酒精-白蘇維濃 ($600)</option>
+            <option value="就是零酒精-葡萄醇釀系列">就是零酒精-葡萄醇釀系列 ($600)</option>
+            <option value="伊威-霞多麗白葡萄">伊威-霞多麗白葡萄 ($615)</option>
+            <option value="伊威-赤霞珠紅葡萄">伊威-赤霞珠紅葡萄 ($615)</option>
+            <option value="伊威-西拉子紅葡萄">伊威-西拉子紅葡萄 ($615)</option>
+        </select>
+
+        <label>數量</label>
+        <input type="number" name="quantity" value="1" min="1">
+
+        <button type="submit" class="submit-btn" id="submitBtn">確認下單</button>
+    </form>
+    <div id="msg">✅ 訂單已成功送出！</div>
+</div>
+
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxmANkjqZQiWpjXM9LzL7qmOV_GCMejJugFyG5GHbKWi3t99q6D5kjxVz3LAfS1OCR5/exec'; // 🚩 請在此替換您的 GAS 網址
+    const form = document.getElementById('orderForm');
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('msg');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.innerText = '處理中...';
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                btn.style.display = 'none';
+                msg.style.display = 'block';
+                form.reset();
+            })
+            .catch(error => {
+                alert('下單失敗，請稍後再試！');
+                btn.disabled = false;
+                btn.innerText = '確認下單';
+            });
+    });
+</script>
+
+</body>
+</html>
